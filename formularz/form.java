@@ -19,6 +19,8 @@ public class form {
     private JPanel labelID;
     private JPanel labelName;
     private JPanel labelDate;
+    private JButton AddContact;
+    private JButton KONIECButton;
     private LinkedList<Osoba> listaOsob = new LinkedList<>();
     private int aktualnaOsoba = 0;
 
@@ -83,7 +85,25 @@ public class form {
                 wstawDane(aktualnaOsoba);
             }
         });
-        }
+        AddContact.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                dodawanieDanych dialog = new dodawanieDanych();
+                dialog.pack();
+                dialog.setVisible(true);
+                dialog.setSize(450,300);
+                dialog.setLocationRelativeTo(null);
+                Osoba o = dialog.funkcja();
+                listaOsob.add(o);
+            }
+        });
+        KONIECButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+
+            }
+        });
+    }
 
     public static void main(String[] args) throws IOException {
     form formularz = new form();
